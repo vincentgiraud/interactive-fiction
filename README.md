@@ -46,8 +46,8 @@ cp .env.example .env
 Edit `.env` with your endpoint and deployment name:
 
 ```
-AZURE_OPENAI_ENDPOINT=https://fo-pod.services.ai.azure.com/api/projects/pr-pod/openai/v1/
-AZURE_OPENAI_DEPLOYMENT=gpt-5.4-1
+AZURE_OPENAI_ENDPOINT=https://my-ms-foundry-resource-name.services.ai.azure.com/api/projects/<my-ms-foundry-project-name>/openai/v1/
+AZURE_OPENAI_DEPLOYMENT=<model-deployment-name>
 ```
 
 Authenticate:
