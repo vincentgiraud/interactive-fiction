@@ -1,0 +1,24 @@
+{
+  "name": "interactive-fiction",
+  "version": "0.1.0",
+  "description": "AI-powered Interactive Fiction engine (Azure OpenAI)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.5.0",
+    "dotenv": "^16.4.0",
+    "openai": "^4.73.0",
+    "readline": "^1.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}

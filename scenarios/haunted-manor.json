@@ -1,0 +1,191 @@
+{
+  "id": "haunted-manor",
+  "title": "The Haunted Manor",
+  "author": "IF Engine Demo",
+  "description": "A short adventure in an abandoned manor on the hill. Find the cursed amulet and escape alive.",
+  "setting": "A decrepit Victorian manor on a fog-shrouded hilltop, late 19th century England. Rain lashes the windows. Inside, dust covers everything and candles flicker with no visible draft.",
+  "tone": "Gothic horror with moments of dark humor. Atmospheric, tense, but not gratuitously violent.",
+  "themes": ["curiosity vs. danger", "the past haunting the present", "courage"],
+
+  "locations": {
+    "entrance": {
+      "name": "Manor Entrance",
+      "description": "A grand foyer with a cracked marble floor. A massive chandelier hangs overhead, swaying slightly. The front door slammed shut behind you and won't budge. A wide staircase leads up, and hallways branch east and west.",
+      "firstVisitText": "You stepped inside to escape the storm, but the heavy oak door slammed shut behind you with unnatural force. The lock has fused. You're not leaving the way you came in.",
+      "exits": { "up": "upstairs_hall", "east": "library", "west": "dining_room" },
+      "items": ["dusty_note"],
+      "npcs": []
+    },
+    "library": {
+      "name": "The Library",
+      "description": "Floor-to-ceiling bookshelves line every wall. Many books have rotted, but some remain intact. A reading desk sits in the center with an open journal. A faint scratching comes from behind the north wall.",
+      "exits": { "west": "entrance", "north": "secret_passage" },
+      "items": ["old_journal", "silver_letter_opener"],
+      "npcs": []
+    },
+    "dining_room": {
+      "name": "The Dining Room",
+      "description": "A long mahogany table set for a dinner party that never happened — or happened a century ago. Plates of petrified food sit before each chair. The candelabra in the center still burns with a pale blue flame.",
+      "exits": { "east": "entrance", "south": "kitchen" },
+      "items": ["blue_candle"],
+      "npcs": ["ghost_servant"]
+    },
+    "kitchen": {
+      "name": "The Kitchen",
+      "description": "Cast-iron pots hang from hooks. A massive hearth dominates one wall, cold and dark. The pantry door hangs off its hinges. There's a sharp smell of herbs — impossibly fresh.",
+      "exits": { "north": "dining_room" },
+      "items": ["iron_key", "healing_herbs"],
+      "npcs": []
+    },
+    "upstairs_hall": {
+      "name": "Upstairs Hallway",
+      "description": "A long corridor with portraits lining both walls. The painted eyes seem to follow you. Doors lead to a bedroom to the east and a study to the west. The wallpaper peels in long strips.",
+      "exits": { "down": "entrance", "east": "bedroom", "west": "study" },
+      "items": [],
+      "npcs": []
+    },
+    "bedroom": {
+      "name": "The Master Bedroom",
+      "description": "A four-poster bed with moth-eaten curtains. A vanity mirror is cracked down the middle. Something moves in the reflection that doesn't match the room.",
+      "exits": { "west": "upstairs_hall" },
+      "items": ["hand_mirror"],
+      "npcs": ["lady_ashworth"]
+    },
+    "study": {
+      "name": "Lord Ashworth's Study",
+      "description": "A private study with a large oak desk and a wall safe. Maps and occult diagrams are pinned to the walls. The safe is locked with an iron padlock.",
+      "exits": { "east": "upstairs_hall" },
+      "items": ["occult_diagram"],
+      "npcs": []
+    },
+    "secret_passage": {
+      "name": "The Secret Passage",
+      "description": "A narrow stone corridor behind the library wall. The air is cold and damp. It leads down into darkness. Steps are carved roughly into the stone.",
+      "locked": true,
+      "unlockRequires": "silver_letter_opener",
+      "exits": { "south": "library", "down": "crypt" },
+      "items": [],
+      "npcs": []
+    },
+    "crypt": {
+      "name": "The Crypt",
+      "description": "An underground burial chamber. Stone sarcophagi line the walls. In the center, on a pedestal of black marble, rests a glowing amulet pulsing with a sickly green light. An inscription reads: 'Take me, and the manor shall release you.'",
+      "exits": { "up": "secret_passage" },
+      "items": ["cursed_amulet"],
+      "npcs": ["shadow_guardian"]
+    }
+  },
+
+  "items": {
+    "dusty_note": {
+      "name": "a dusty note",
+      "description": "A scrap of paper in shaky handwriting: 'The opener reveals the way. The mirror shows the truth. Trust not what speaks in the dark.'",
+      "portable": true
+    },
+    "old_journal": {
+      "name": "Lord Ashworth's journal",
+      "description": "The last entry reads: 'The amulet demands a guardian. I have become that guardian. God forgive me for what I did to Margaret.'",
+      "portable": true
+    },
+    "silver_letter_opener": {
+      "name": "a silver letter opener",
+      "description": "An ornate silver letter opener with strange symbols etched along the blade. It hums faintly when you touch it.",
+      "portable": true,
+      "usableWith": ["secret_passage"],
+      "useEffect": "The symbols on the letter opener glow as you press it against the hidden seam in the wall. The bookshelf slides aside, revealing a dark passage."
+    },
+    "blue_candle": {
+      "name": "a blue-flamed candle",
+      "description": "A candle that burns with an eerie blue flame. The flame never goes out and casts strange shadows.",
+      "portable": true,
+      "usableWith": ["shadow_guardian"],
+      "useEffect": "The blue flame flares bright, and the shadow creature recoils, its form flickering and weakening."
+    },
+    "iron_key": {
+      "name": "an iron key",
+      "description": "A heavy iron key, rusted but still solid. It looks like it could fit a padlock.",
+      "portable": true,
+      "hidden": true,
+      "usableWith": ["study"],
+      "useEffect": "The iron key turns in the padlock with a grinding screech. The safe swings open."
+    },
+    "healing_herbs": {
+      "name": "a bundle of fresh herbs",
+      "description": "Impossibly fresh rosemary and sage, tied with twine. They have a restorative quality.",
+      "portable": true,
+      "useEffect": "You crush the herbs and breathe in deeply. A warmth spreads through your body."
+    },
+    "hand_mirror": {
+      "name": "a hand mirror",
+      "description": "A silver hand mirror. Your reflection looks... wrong. Older. Sadder.",
+      "portable": true,
+      "usableWith": ["lady_ashworth"],
+      "useEffect": "You hold the mirror up. Lady Ashworth sees her own reflection and gasps — remembering who she was. The hostility fades from her eyes."
+    },
+    "occult_diagram": {
+      "name": "an occult diagram",
+      "description": "A complex diagram showing how to bind — and unbind — a spirit to an object. Notes in the margin mention 'the amulet' and 'the crypt below.'",
+      "portable": true
+    },
+    "cursed_amulet": {
+      "name": "the cursed amulet",
+      "description": "A heavy gold amulet set with a dark emerald. It pulses with a cold, green light. Holding it makes you feel both powerful and afraid.",
+      "portable": true
+    }
+  },
+
+  "npcs": {
+    "ghost_servant": {
+      "name": "The Ghost Servant",
+      "description": "A translucent figure in butler's attire, methodically polishing a silver tray that isn't there. He seems aware of you but doesn't acknowledge you directly.",
+      "personality": "Formal, melancholic, speaks in the manner of a Victorian servant. Loyal to the Ashworths even in death. Will offer cryptic hints if treated with respect.",
+      "dialogue": [
+        "The master's study holds secrets, but the key... the key is in the last place one would look for treasure.",
+        "The lady upstairs is not what she seems. Approach with care — and with something that shows truth.",
+        "We are all trapped here, sir/madam. The amulet binds us. Free it, and perhaps we all go free."
+      ],
+      "hostility": "friendly"
+    },
+    "lady_ashworth": {
+      "name": "Lady Margaret Ashworth",
+      "description": "A ghostly woman in a tattered white dress. Her eyes burn with cold fury. She blocks the way, radiating an aura of dread.",
+      "personality": "Tormented, angry, tragic. She was murdered by her husband who was corrupted by the amulet. She attacks intruders but can be calmed if shown her true self in the mirror.",
+      "dialogue": [
+        "GET OUT! This is MY house!",
+        "He took everything from me... my life... my peace...",
+        "Who... who am I? I can't remember..."
+      ],
+      "hostility": "hostile",
+      "movesFreely": false
+    },
+    "shadow_guardian": {
+      "name": "The Shadow Guardian",
+      "description": "A formless mass of living darkness coiled around the amulet's pedestal. Red eyes peer from its depths. It exists only to protect the amulet.",
+      "personality": "Primal, wordless, ancient. It cannot be reasoned with. It can be weakened by light — especially the blue candle's supernatural flame.",
+      "dialogue": [],
+      "hostility": "hostile"
+    }
+  },
+
+  "player": {
+    "locationId": "entrance",
+    "inventory": [],
+    "health": 100,
+    "maxHealth": 100
+  },
+
+  "winConditions": [
+    { "type": "item_in_inventory", "target": "cursed_amulet", "description": "Take the cursed amulet from the crypt" },
+    { "type": "location_reached", "target": "entrance", "description": "Return to the entrance with the amulet to escape" }
+  ],
+
+  "globalRules": [
+    "The player cannot leave the manor without the cursed amulet.",
+    "Lady Ashworth will attack the player unless calmed with the hand mirror.",
+    "The shadow guardian will damage the player each turn unless weakened with the blue candle.",
+    "The secret passage behind the library requires the silver letter opener to discover and open.",
+    "The iron key is hidden inside a flour jar in the pantry — it must be searched for specifically.",
+    "Using healing herbs restores 30 health.",
+    "Lady Ashworth's attacks deal 20 damage. The shadow guardian deals 30 damage per turn."
+  ]
+}
